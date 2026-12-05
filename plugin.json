@@ -1,0 +1,26 @@
+{
+  "name": "DualBank 2",
+  "manufacturer": "GreasyCratez",
+  "version": "0.3.1",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "DBk2",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "DualBank",
+  "knobs": [
+    { "parameter": 8, "label": "Freq 1" },
+    { "parameter": 9, "label": "Reso 1" },
+    { "parameter": 4, "label": "Mix" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 1, "label": "Input" },
+    { "parameter": 16, "label": "Par>Ser" },
+    { "parameter": 12, "label": "Freq 2" }
+  ],
+  "file32": "VST/dualbank-2-arm32.so",
+  "file64": "VST/dualbank-2-arm64.so",
+  "description": "Dual LTC1060-style resonant filter bank with drive, harmonic sync, tracking, ADSR/follower, AR VCA, LFO, FM/AM and sidechain inputs, modelled on the Filterbank 2.",
+  "license": "MIT"
+}

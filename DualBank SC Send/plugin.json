@@ -1,0 +1,24 @@
+{
+  "name": "DualBank SC Send",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "DBsc",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "SC Send",
+  "knobs": [
+    { "parameter": 0, "label": "Gain" },
+    { "parameter": 1, "label": "Channel" },
+    { "parameter": 2, "label": "Source" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 3, "label": "Thru" }
+  ],
+  "file32": "VST/dualbank-sc-send-arm32.so",
+  "file64": "VST/dualbank-sc-send-arm64.so",
+  "description": "Sends this track's audio to the sidechain inputs (SC 1-4) of DualBank 2 and QuadBank: trigger, envelope follower, FM and AM.",
+  "license": "MIT"
+}
