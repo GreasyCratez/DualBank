@@ -111,6 +111,13 @@ Not tested: the 64-bit MPCs, the MPC Sample, and CPU use on the device.
 Put this repo in `plugins/DualBank 2` of Akai's MPC Plugin SDK, then run `python tools/build_all.py` (Python with
 Pillow). Release steps: [docs/RELEASING.md](docs/RELEASING.md).
 
+## Contact
+
+Found a bug? Open an issue here with the plugin version, your MPC model and MPC OS version.
+Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). Announcements:
+[X @GreasyCratez](https://x.com/GreasyCratez) and [Instagram @greasy.wtf](https://instagram.com/greasy.wtf).
+All GreasyCratez plugins: [greasy.wtf/?Cratez](https://greasy.wtf/?Cratez).
+
 ## Licence and credits
 
 MIT ([LICENSE](LICENSE)), both plugins. All DSP is original. The model follows the published owner's manual of the
