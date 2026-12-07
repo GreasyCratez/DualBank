@@ -316,36 +316,36 @@ private:
         };
         prog("Init", {});
         prog("Sync Sweep", { { kHarmonics, 3 }, { kParSer, 10 }, { kReso1, 7 }, { kReso2, 8 }, { kFreq1, 6.5f },
-                             { kLfoSpeed, 1.5f }, { kLfoDepth, 2.5f }, { kInput, 6 } });
+                             { kLfoSpeed, 1.5f }, { kLfoDepth, 2.5f }, { kInput, 6 }, { kVolume, -9.5f } });
         prog("Notch Phaser", { { kLbh1, -5 }, { kLbh2, 5 }, { kFreq1, 6.2f }, { kFreq2, 6.6f }, { kReso1, 4 }, { kReso2, 4 },
                                { kLfoSpeed, 1.2f }, { kLfoDepth, 1.5f } });
         prog("24dB Acid Gate", { { kHarmonics, 1 }, { kParSer, 10 }, { kReso1, 8 }, { kReso2, 7.5f }, { kFreq1, 5.6f },
                                  { kAdsrA, 0.3f }, { kAdsrD, 2.5f }, { kAdsrS, 2 }, { kAdsrR, 2 }, { kAdsrDepth1, 3.5f },
-                                 { kVca, 1 }, { kArA, 0 }, { kArR, 2.5f }, { kInput, 7 } });
-        prog("Funk Follower", { { kAdsrMode, 1 }, { kAdsrA, 0.5f }, { kAdsrR, 3 }, { kAdsrS, 6 }, { kAdsrDepth1, 4 },
-                                { kLbh1, 0 }, { kReso1, 7 }, { kFreq1, 5.2f }, { kLbh2, 0 }, { kCorr2, -5 } });
+                                 { kVca, 1 }, { kArA, 0 }, { kArR, 2.5f }, { kInput, 7 }, { kVolume, -13 } });
+        prog("Funk Follower", { { kAdsrMode, 1 }, { kAdsrA, 0.5f }, { kAdsrR, 3 }, { kAdsrS, 9 }, { kAdsrDepth1, 5 },
+                                { kLbh1, 0 }, { kReso1, 7 }, { kFreq1, 6.0f }, { kLbh2, 0 }, { kCorr2, 0 }, { kVolume, 3 } });
         prog("Audio LFO Growl", { { kLfoSpeed, 7.2f }, { kLfoDepth, -2.2f }, { kReso1, 6 }, { kReso2, 6 }, { kFreq1, 6.4f },
-                                  { kFreq2, 7 }, { kLbh2, 0 }, { kInput, 6.5f } });
-        prog("AM Aggressor", { { kAm, 7 }, { kReso2, 9 }, { kLbh2, 0 }, { kFreq2, 7.2f }, { kInput, 7 }, { kVolume, -6 } });
+                                  { kFreq2, 7 }, { kLbh2, 0 }, { kInput, 6.5f }, { kVolume, -9 } });
+        prog("AM Aggressor", { { kAm, 7 }, { kReso2, 9 }, { kLbh2, 0 }, { kFreq2, 7.2f }, { kInput, 7 }, { kVolume, -15 } });
         prog("Tracking Bass", { { kTrack, 2 }, { kFm, 5 }, { kHarmonics, 3 }, { kFreq1, 0 }, { kReso1, 8 }, { kReso2, 9 },
-                                { kLbh1, 0 }, { kLbh2, 0 }, { kInput, 6 } });
+                                { kLbh1, 0 }, { kLbh2, 0 }, { kInput, 6 }, { kVolume, -12 } });
         prog("Kick Pump SC1", { { kVca, 1 }, { kArTrig, 1 }, { kArA, 3.2f }, { kArR, 0 }, { kBlockAr, 0 } });
         prog("Self-Osc Perc", { { kReso1, 10 }, { kReso2, 10 }, { kNoise, 1.5f }, { kInput, 0 }, { kClkTrig, 3 }, { kClkDiv, 4 },
                                 { kClkGate, 20 }, { kVca, 1 }, { kArA, 0 }, { kArR, 1.8f }, { kAdsrA, 0 }, { kAdsrD, 1.5f },
                                 { kAdsrS, 0 }, { kAdsrR, 1 }, { kAdsrDepth1, 2.5f }, { kHarmonics, 2 }, { kVolume, -10 } });
         prog("Clock Dirt", { { kEngine, 1 }, { kFreq1, 4.2f }, { kFreq2, 4.6f }, { kClkFeed, 8 }, { kSuppress, 1 }, { kLbh1, 5 },
-                             { kReso1, 5 }, { kInput, 7 } });
+                             { kReso1, 5 }, { kInput, 7 }, { kVolume, -7 } });
         prog("Feedback Scream", { { kFeedback, 6 }, { kFbPath, 0 }, { kFbTone, 4 }, { kReso1, 7 }, { kReso2, 7 }, { kHarmonics, 4 },
-                                  { kLbh1, 0 }, { kVolume, -8 } });
+                                  { kLbh1, 0 }, { kVolume, -15.5f } });
         // BENT (0.2.0): appended after the stock programs, so existing program numbers do not move
         prog("Bent: Clock Rot", { { kBend, 1 }, { kBClkSkew, 95 }, { kEngine, 1 }, { kFreq1, 5.4f }, { kFreq2, 5.8f },
-                                  { kReso1, 6 }, { kReso2, 5 }, { kClkFeed, 5 }, { kInput, 6 } });
+                                  { kReso1, 6 }, { kReso2, 5 }, { kClkFeed, 5 }, { kInput, 6 }, { kVolume, -9.5f } });
         prog("Bent: Body Hum", { { kBend, 1 }, { kBTouch, 90 }, { kBLeak, 50 }, { kReso1, 7 }, { kLbh1, 0 }, { kFreq1, 6.3f },
                                  { kLbh2, 0 }, { kCorr2, -5 } });
         prog("Bent: MS-20 Scream", { { kBend, 1 }, { kBLoop, 100 }, { kBRail, 1 }, { kReso1, 6 }, { kReso2, 7 }, { kFreq1, 6.6f },
-                                     { kFreq2, 7.2f }, { kLbh2, 0 }, { kVolume, -8 } });
+                                     { kFreq2, 7.2f }, { kLbh2, 0 }, { kVolume, -12.5f } });
         prog("Bent: Chaos Engine", { { kBend, 1 }, { kBChaos, 110 }, { kBXfm, 40 }, { kLfoSpeed, 3.5f }, { kLfoDepth, 1.5f },
-                                     { kAdsrDepth1, 2.5f }, { kAdsrDepth2, -2 }, { kReso1, 7 }, { kReso2, 7 }, { kLbh2, 0 } });
+                                     { kAdsrDepth1, 2.5f }, { kAdsrDepth2, -2 }, { kReso1, 7 }, { kReso2, 7 }, { kLbh2, 0 }, { kVolume, -4.5f } });
         prog("Bent: Cross Wires", { { kBend, 1 }, { kBXfm, 85 }, { kBClkSkew, 40 }, { kReso1, 8 }, { kReso2, 8 }, { kFreq1, 6.8f },
                                     { kFreq2, 7.6f }, { kLbh1, 0 }, { kVolume, -6 } });
         prog("Bent: Dying Rails", { { kBend, 1 }, { kBRail, 2 }, { kBLeak, 70 }, { kBTouch, 30 }, { kInput, 7 }, { kReso1, 6 },
