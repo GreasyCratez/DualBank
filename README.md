@@ -102,6 +102,7 @@ From [tested.json](tested.json):
 | Plugin | Version | Device | MPC OS | Date |
 |---|---|---|---|---|
 | DualBank 2 | 0.3.1 | MPC Key 61 | 3.10.1.12 | 2026-12-05 |
+| DualBank 2 | 0.3.2 | MPC Key 61 | 3.10.1.12 | 2026-12-06 |
 | DualBank SC Send | 0.1.2 | MPC Key 61 | 3.10.1.12 | 2026-12-05 |
 
 Not tested: the 64-bit MPCs, the MPC Sample, and CPU use on the device.

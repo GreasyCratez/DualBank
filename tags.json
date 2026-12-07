@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "dualbank-2",
+  "kind": "effect",
+  "style": "filter-eq",
+  "family": "Filter",
+  "tags": ["filter", "analog-modelling", "lfo", "drive", "sidechain"],
+  "clap": ["audio-effect", "filter", "distortion", "stereo"],
+  "vst3": "Fx|Filter"
+}
