@@ -132,6 +132,7 @@ Built with Akai's MPC Plugin SDK.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.3.3 (SC Send 0.1.3) | 2026-12-12 | Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. |
 | 0.3.1 (SC Send 0.1.2) | 2026-12-05 | Knobs drawn in the shape and colours of the hardware. Screen only. |
 | 0.3.2 | 2026-12-06 | Level-matched: switching it on no longer jumps in volume against the dry signal (Volume set in the loud programs; Funk Follower also had Corr 2 -5 cutting it by ~15 dB, now 0 with Sens up) |
 | 0.3.0 (SC Send 0.1.1) | 2026-12-05 | New rack-panel skin (4 function keys). MPC Sample Knob FX mapping. |

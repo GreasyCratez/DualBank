@@ -14,5 +14,5 @@ these plugins. Insert it on the track that triggers or modulates the filter bank
 
 The two plugins share a small file in `/dev/shm` (or `/tmp`) as the sidechain bus.
 
-Version 0.1.2, tested on the MPC Key 61 (MPC OS 3.10.1.12, 2026-12-05). Licence: MIT. Install, requirements, the
+Version 0.1.3 (2026-12-12: the knobs follow a preset pick; not yet tried on an MPC; 0.1.2 was tested on the MPC Key 61 (MPC OS 3.10.1.12, 2026-12-05)). Licence: MIT. Install, requirements, the
 MPC Sample knob mapping, build and credits: see the [README](../README.md) at the root of this repo.

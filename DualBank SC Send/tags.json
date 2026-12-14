@@ -4,7 +4,7 @@
   "kind": "effect",
   "style": "utility",
   "family": "Utility",
-  "tags": ["sidechain", "utility", "routing"],
+  "tags": ["sidechain", "routing"],
   "clap": ["audio-effect", "utility", "stereo"],
   "vst3": "Fx|Tools"
 }

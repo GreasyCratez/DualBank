@@ -19,6 +19,7 @@
 // same SC on this plugin's ADSR Trig / AR Trig / FM In / AM In (the Filterbank's rear jacks). See scbus.h.
 
 #include "mpc_plugin.h"
+#include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
 #include "dualbank_engine.h"
 #include "scbus.h"
 
@@ -273,7 +274,7 @@ private:
         info.name = "DualBank 2";
         info.vendor = "GreasyCratez";                 // must match plugin.json "manufacturer"
         info.uniqueId = MPC_FOURCC('D', 'B', 'k', '2');
-        info.version = 3001;                      // 0.3.1: knobs in the hardware's shape and colours
+        info.version = 3030;
         info.isInstrument = false;
         info.numInputs = 2;
         info.numOutputs = 2;
@@ -360,4 +361,4 @@ private:
     float fs_ = 44100.0f;
 };
 
-MPC_PLUGIN_ENTRY(DualBank2)
+GC_PLUGIN_ENTRY(DualBank2)

@@ -9,7 +9,6 @@
   "style": "utility",
   "tags": [
     "sidechain",
-    "utility",
     "routing"
   ],
   "min_os": "3.10.1",

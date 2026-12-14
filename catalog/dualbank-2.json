@@ -9,9 +9,9 @@
   "style": "filter-eq",
   "tags": [
     "filter",
-    "analog-modelling",
+    "analog-modeling",
     "lfo",
-    "drive",
+    "saturation",
     "sidechain"
   ],
   "min_os": "3.10.1",

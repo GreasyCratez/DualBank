@@ -4,7 +4,7 @@
   "kind": "effect",
   "style": "filter-eq",
   "family": "Filter",
-  "tags": ["filter", "analog-modelling", "lfo", "drive", "sidechain"],
+  "tags": ["filter", "analog-modeling", "lfo", "saturation", "sidechain"],
   "clap": ["audio-effect", "filter", "distortion", "stereo"],
   "vst3": "Fx|Filter"
 }

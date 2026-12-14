@@ -10,6 +10,7 @@
 //   Thru    : On = this track still sounds; Off = the track is muted (a "ghost" trigger track)
 
 #include "mpc_plugin.h"
+#include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
 #include "../../src/scbus.h"
 
 #include <cmath>
@@ -90,7 +91,7 @@ private:
         info.name = "DualBank SC Send";
         info.vendor = "GreasyCratez";
         info.uniqueId = MPC_FOURCC('D', 'B', 's', 'c');
-        info.version = 1002;                      // 0.1.2: coloured knobs
+        info.version = 1030;
         info.isInstrument = false;
         info.numInputs = 2;
         info.numOutputs = 2;
@@ -104,4 +105,4 @@ private:
     float gain_ = 1.0f, thru_ = 1.0f, gainCoef_ = 0.01f;
 };
 
-MPC_PLUGIN_ENTRY(DualBankSC)
+GC_PLUGIN_ENTRY(DualBankSC)
