@@ -91,7 +91,7 @@ private:
         info.name = "DualBank SC Send";
         info.vendor = "GreasyCratez";
         info.uniqueId = MPC_FOURCC('D', 'B', 's', 'c');
-        info.version = 1030;
+        info.version = 1050;
         info.isInstrument = false;
         info.numInputs = 2;
         info.numOutputs = 2;

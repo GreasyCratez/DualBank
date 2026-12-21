@@ -132,6 +132,7 @@ Built with Akai's MPC Plugin SDK.
 
 | Version | Date | Change |
 |---|---|---|
+| SC Send 0.1.5 | 2026-12-21 | DualBank SC Send only: its Q-Link file listed 4 of the 16 knobs, and the MPC ignores such a file. Now all 16 are listed. Sound and parameters unchanged. Not yet tried on an MPC. |
 | 0.3.4 (SC Send 0.1.4) | 2026-12-14 | The Greasy.wtf mark replaces the old logo on the panel; refreshed screenshots. Sound and parameters unchanged. |
 | 0.3.3 (SC Send 0.1.3) | 2026-12-12 | Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. |
 | 0.3.1 (SC Send 0.1.2) | 2026-12-05 | Knobs drawn in the shape and colours of the hardware. Screen only. |

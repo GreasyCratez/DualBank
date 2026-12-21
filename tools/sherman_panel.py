@@ -917,7 +917,8 @@ def build(pages, out_dir, program_qlinks, preview_dir=None, product="Plugin", bg
                  ("tabs", tabs))
     with open(os.path.join(out_dir, "TUI.json"), "w", encoding="utf-8", newline="\n") as f:
         f.write(g.dump_json(g.obj(("pageData", page))) + "\n")
-    prog = g.Obj(("Q-Link %d" % (i + 1), P(n)) for i, n in enumerate(program_qlinks))
+    # all 16 keys, unused ones -1: with fewer the MPC ignores the whole Q-Links.json
+    prog = g.Obj(("Q-Link %d" % (i + 1), P(program_qlinks[i]) if i < len(program_qlinks) else -1) for i in range(16))
     ql = g.obj(("version", 4), ("info", g.obj(("version", 1), ("type", "CompleteDescription"))),
                ("Screen Mode Q-Links", g.obj(("version", 4), ("map", qmaps))),
                ("Program Mode Q-Links", prog))
