@@ -1,5 +1,5 @@
-// DualBank 2 - a dual LTC1060 filter / drive / modulation processor for MPC standalone, modelled on the behaviour of
-// the Filterbank 2 described in its owner's manual. All DSP lives in src/dualbank_engine.h (shared with the offline
+// DualBank 2 - a dual switched-capacitor filter / drive / modulation processor for MPC standalone, modelled on the
+// behaviour of a hardware dual filter bank. All DSP lives in src/dualbank_engine.h (shared with the offline
 // tests); this file is the MPC glue: parameters (frozen order), value text, presets, the sidechain bus and chunking.
 //
 // Pages (tools/make_skin.py, no ui.json). Each knob row is one Q-Link bank of four (RowTopDown); switches are keys:
@@ -16,7 +16,7 @@
 //   (the full page and Q-Link tables are in README.md and docs/MANUAL.md)
 //
 // Sidechain: put "DualBank SC Send" on the track that should drive the envelopes/FM/AM, pick SC 1-4 there, and pick the
-// same SC on this plugin's ADSR Trig / AR Trig / FM In / AM In (the Filterbank's rear jacks). See scbus.h.
+// same SC on this plugin's ADSR Trig / AR Trig / FM In / AM In (the filter bank's rear jacks). See scbus.h.
 
 #include "mpc_plugin.h"
 #include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
@@ -255,7 +255,7 @@ public:
             case kLfoDepth: if (std::fabs(v) < 0.05f) out = "0"; else out = fmt(v < 0 ? "%.1f F1inv" : "+%.1f", v); return true;
             case kTrim1: case kTrim2: out = fmt("%+.0f c", v); return true;
             case kBClkSkew:
-            {   // the detuned clock ratio (what the LTC1060 clock now runs at, relative to the cutoff)
+            {   // the detuned clock ratio (what the filter clock now runs at, relative to the cutoff)
                 if (v < 0.5f) { out = "Off"; return true; }
                 const float r = (getInt(kClkRatio) == 1 ? 50.0f : 100.0f) * fastExp2(-4.0f * std::fmin(v, 127.0f) / 127.0f);
                 out = fmt(r >= 10.0f ? "%.0f:1" : "%.1f:1", r);
@@ -274,7 +274,7 @@ private:
         info.name = "DualBank 2";
         info.vendor = "GreasyCratez";                 // must match plugin.json "manufacturer"
         info.uniqueId = MPC_FOURCC('D', 'B', 'k', '2');
-        info.version = 3030;
+        info.version = 3050;
         info.isInstrument = false;
         info.numInputs = 2;
         info.numOutputs = 2;

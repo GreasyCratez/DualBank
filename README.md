@@ -1,6 +1,6 @@
 # DualBank 2
 
-A dual resonant filter bank effect for Akai MPC standalones, Filterbank 2-style, with a sidechain companion plugin.
+A dual resonant filter bank effect for Akai MPC standalones, with a sidechain companion plugin.
 
 ![DualBank 2, FILTERS page](docs/screenshots/dualbank-2.png)
 
@@ -8,14 +8,14 @@ This repo has two plugins:
 
 | Plugin | Insert it on | Function |
 |---|---|---|
-| **DualBank 2** | the track to process | Two LTC1060-style 12 dB filters, drive, ADSR, envelope follower, AR-gated VCA, LFO, FM, AM, feedback, 4 sidechain inputs |
+| **DualBank 2** | the track to process | Two switched-capacitor 12 dB filters, drive, ADSR, envelope follower, AR-gated VCA, LFO, FM, AM, feedback, 4 sidechain inputs |
 | **DualBank SC Send** | a track that triggers or modulates DualBank 2 (kick, hats, bass) | Sends the audio of its track to sidechain channel SC 1-4 |
 
 DualBank 2 is the repo root. DualBank SC Send is in [DualBank SC Send/](DualBank%20SC%20Send). The two plugins
 share a small file in `/dev/shm` (or `/tmp`) as the sidechain bus. This is the only file they write outside their
 own folders.
 
-Full manual: [docs/MANUAL.md](docs/MANUAL.md). Engineering notes: [docs/DESIGN.md](docs/DESIGN.md).
+Full manual: [docs/MANUAL.md](docs/MANUAL.md).
 
 ## Requirements
 
@@ -123,8 +123,7 @@ All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
 
 ## Licence and credits
 
-MIT ([LICENSE](LICENSE)), both plugins. All DSP is original. The model follows the published owner's manual of the
-Sherman Filterbank 2. Not affiliated with or endorsed by the makers of the original hardware. Fonts baked into the
+MIT ([LICENSE](LICENSE)), both plugins. All DSP is original. Fonts baked into the
 skin images: Barlow Semi Condensed and Sedgwick Ave, both SIL Open Font License ([tools/fonts/](tools/fonts)).
 Built with Akai's MPC Plugin SDK.
 
@@ -132,6 +131,8 @@ Built with Akai's MPC Plugin SDK.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.3.5 | 2026-12-25 | Windows builds only: the audio link from DualBank SC Send now works between the two plugins. The MPC sound, parameters and layout are unchanged. |
+| SC Send 0.1.6 | 2026-12-25 | Windows builds only: the audio link to DualBank 2 now works. The MPC sound and parameters are unchanged. |
 | SC Send 0.1.5 | 2026-12-21 | DualBank SC Send only: its Q-Link file listed 4 of the 16 knobs, and the MPC ignores such a file. Now all 16 are listed. Sound and parameters unchanged. Not yet tried on an MPC. |
 | 0.3.4 (SC Send 0.1.4) | 2026-12-14 | The Greasy.wtf mark replaces the old logo on the panel; refreshed screenshots. Sound and parameters unchanged. |
 | 0.3.3 (SC Send 0.1.3) | 2026-12-12 | Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged. |

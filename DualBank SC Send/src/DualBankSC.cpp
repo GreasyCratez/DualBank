@@ -1,7 +1,7 @@
 // DualBank SC Send - puts this track's audio on one of four sidechain channels (SC 1..SC 4) for DualBank 2.
 //
 // Insert it on the track whose audio should trigger or modulate DualBank 2 (a kick, a hat loop, a bass line...).
-// On DualBank 2, pick the same SC on ADSR Trig, AR Trig, FM In or AM In: those are the Filterbank's rear jacks
+// On DualBank 2, pick the same SC on ADSR Trig, AR Trig, FM In or AM In: those are the filter bank's rear jacks
 // (trigger AR, trigger ADSR / envelope-follower input, FM in, AM in).
 //
 //   Gain    : level sent (the trigger threshold is fixed, so this sets the sensitivity)
@@ -91,7 +91,7 @@ private:
         info.name = "DualBank SC Send";
         info.vendor = "GreasyCratez";
         info.uniqueId = MPC_FOURCC('D', 'B', 's', 'c');
-        info.version = 1050;
+        info.version = 1060;
         info.isInstrument = false;
         info.numInputs = 2;
         info.numOutputs = 2;

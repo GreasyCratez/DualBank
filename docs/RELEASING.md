@@ -61,7 +61,7 @@ ever change. Each plugin has its own version in its own `plugin.json`.
 ## Catalog rules to remember
 
 * `summary`: 350 characters or less, plain ASCII, describes the plugin (no marketing, no credits). "X-style" is
-  correct ("Filterbank 2-style"). A manufacturer name in the plugin name, skin art or screenshot is not. Both
+  correct (a plain description of the kind of effect). A manufacturer name in the plugin name, skin art or screenshot is not. Both
   summaries say first that the plugin writes a shared-memory file outside its folder (the sidechain bus in
   `/dev/shm` or `/tmp`).
 * Claim only the tests you did: "tested on" needs a `tested.json` record.

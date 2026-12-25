@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""sherman_panel.py - the GreasyCratez filterbank panel look, shared by DualBank 2 and QuadBank.
+"""rack_panel.py - the GreasyCratez filterbank panel look, shared by DualBank 2 and QuadBank.
 
 Keep this file IDENTICAL in both repos (DualBank 2's copy is the master), like tools/bent_board.py.
 
@@ -11,7 +11,7 @@ rails with cage nuts and the panel's ears screwed to them (DualBank 2, the rack 
 (no photographs, no logos, no manufacturer marks).
 
 How a plugin uses it (see its tools/make_skin.py):
-    import sherman_panel as sp
+    import rack_panel as sp
     sp.setup(params_json, edge="rack" | "wood", brand="DUALBANK 2", tagline="DUAL FILTERBANK")
     pg = sp.Page("FILTERS", key="FILTERS")                 # tab name, function key it lives on (sub-tabs = same key)
     pg.row("FILTER 1", 0, [("Freq 1", "FREQ 1", "blue", "L"), ...])   # one Q-Link bank of four, left to right
@@ -84,7 +84,7 @@ def setup(params_json, edge, brand, tagline, maker="GreasyCratez", bipolar=(), s
 
 def P(name):
     if name not in _S["index"]:
-        raise SystemExit("sherman_panel: no parameter named %r in the plugin" % name)
+        raise SystemExit("rack_panel: no parameter named %r in the plugin" % name)
     return _S["index"][name]
 
 
@@ -393,7 +393,7 @@ def _style(style):
     """'stripe_<colour>', 'cap_<colour>' or 'anod_<colour>' -> (kind, rgb)."""
     kind, col = style.split("_", 1)
     if kind not in ("stripe", "cap", "anod") or col not in INLAY:
-        raise SystemExit("sherman_panel: unknown knob style %r" % style)
+        raise SystemExit("rack_panel: unknown knob style %r" % style)
     return kind, INLAY[col]
 
 
@@ -607,7 +607,7 @@ def knob_style(name):
     st = _S["styles"]
     key = name if name in st else re.sub(r"^B\d+ ", "", name)
     if key not in st:
-        raise SystemExit("sherman_panel: no knob style for %r (add it to the plugin's STYLES)" % name)
+        raise SystemExit("rack_panel: no knob style for %r (add it to the plugin's STYLES)" % name)
     _style(st[key])
     return st[key]
 
@@ -933,7 +933,7 @@ def build(pages, out_dir, program_qlinks, preview_dir=None, product="Plugin", bg
         for pg, bg, rects in previews:
             render_preview(pg, bg, rects, assets).save(os.path.join(preview_dir, "%s - %s.png" % (product, pg.tab)))
     total = sum(os.path.getsize(os.path.join(out_dir, n)) for n in os.listdir(out_dir))
-    print("sherman_panel: %d tabs on %d function keys (%s), %d files, %.0f KB" % (
+    print("rack_panel: %d tabs on %d function keys (%s), %d files, %.0f KB" % (
         len(tabs), len(keys), ", ".join(keys), len(os.listdir(out_dir)), total / 1024.0))
     return keys
 

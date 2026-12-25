@@ -1,7 +1,7 @@
 {
   "name": "DualBank 2",
   "manufacturer": "GreasyCratez",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "format": "vst2",
   "kind": "effect",
   "uid": "DBk2",
@@ -21,6 +21,6 @@
   ],
   "file32": "VST/dualbank-2-arm32.so",
   "file64": "VST/dualbank-2-arm64.so",
-  "description": "Dual LTC1060-style resonant filter bank with drive, harmonic sync, tracking, ADSR/follower, AR VCA, LFO, FM/AM and sidechain inputs, modelled on the Filterbank 2.",
+  "description": "Dual switched-capacitor resonant filter bank with drive, harmonic sync, tracking, ADSR/follower, AR VCA, LFO, FM/AM and sidechain inputs.",
   "license": "MIT"
 }

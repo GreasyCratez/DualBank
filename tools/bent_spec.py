@@ -1,6 +1,6 @@
 """bent_spec.py - DualBank 2's BENT page: what goes on the red board (drawn by tools/bent_board.py).
 
-The board is the filter bank's heart: two LTC1060 switched-capacitor filters (U1 = FILTER 1, U2 = FILTER 2), the
+The board is the filter bank's heart: two switched-capacitor filters (U1 = FILTER 1, U2 = FILTER 2), the
 clock oscillator that drives them (U3 with its crystal), the envelope/LFO quad op-amp (U5) and the TL072 that buffers
 everything off the +-15 V rails (U4). The bends:
   CLK SKEW  a trimpot in the clock oscillator          -> the clock is detuned from the cutoff: aliasing, whine
@@ -15,8 +15,8 @@ everything off the +-15 V rails (U4). The bends:
 
 import bent_board as bb
 
-U1 = (420, 300)     # LTC1060, filter 1
-U2 = (760, 300)     # LTC1060, filter 2
+U1 = (420, 300)     # filter chip 1
+U2 = (760, 300)     # filter chip 2
 U3 = (214, 300)     # clock oscillator
 Y1 = (214, 222)     # its crystal
 U5 = (1100, 262)    # envelope / LFO quad op-amp

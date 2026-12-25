@@ -1,10 +1,10 @@
-// DualBank 2 engine: a circuit-informed model of a dual LTC1060 filter/distortion processor in the style of the
-// Filterbank 2. Header-only, no allocation, no locks, no I/O: everything is sized at compile time.
+// DualBank 2 engine: a circuit-informed model of a dual switched-capacitor filter/distortion
+// processor. Header-only, no allocation, no locks, no I/O: everything is sized at compile time.
 //
 // Signal flow (one "bank" per audio channel; the modulators are shared by the banks):
 //
 //   in --> INPUT gain --> [HI BOOST shelf] --(+ noise, + feedback)--> asymmetric drive --> [HI CUT] --> [LIMIT] --> DC block = xd
-//   xd --> FILTER 1 (LTC1060 section: LP/BP/HP -> L-B-H balance -> CORR) = y1 -----------------------> OUT 1
+//   xd --> FILTER 1 (switched-capacitor section: LP/BP/HP -> L-B-H balance -> CORR) = y1 -----------------------> OUT 1
 //   xd*(1-s) + y1*s --> FILTER 2 (same) = y2 ;  main = y2 + (1-s)*y1      (s = PAR<>SER, 0 = parallel)
 //   main, OUT 1 --> VCA (AR envelope or open, + AM) --> volume --> BYP<>EFF balance --> output protection
 //
@@ -14,7 +14,7 @@
 //
 // Two backends:
 //   Reference: a stable zero-delay SVF at the host rate, plus the analog drive/rail/noise models.
-//   Hardware:  the LTC1060's switched-capacitor behaviour. Each section's integrators update on a clock of
+//   Hardware:  switched-capacitor behaviour. Each section's integrators update on a clock of
 //              ratio * f0 (100:1 or 50:1), with fixed capacitor-ratio coefficients g = tan(pi / ratio); between clock
 //              edges the outputs hold. Below fclk = fs this is a real sampled-data filter (aliasing, clock images,
 //              clock feedthrough "eee" tone), smoothed by tracking anti-alias/suppression lowpasses. At fclk >= fs it
@@ -23,9 +23,9 @@
 // BENT page (0.2.0): circuit bends (Clk Skew, Touch, Loop, Chaos, Leak, X-FM, Rail), all gated by Params::bend. While
 // bend is false none of their code runs and the output is bit-identical to the stock engine (see Engine::bendControl).
 //
-// Source of the control behaviour: Sherman Filterbank 2 owner's ("Abuser's") manual, 2001. Everything the manual
+// Source of the control behaviour: the owner's manual of the hardware. Everything the manual
 // does not specify (exact curves, clock ratio, suppression network, rail levels) is a provisional model with a
-// calibration control; see docs/DESIGN.md "Known differences".
+// calibration control.
 #pragma once
 #include "db_math.h"
 #include <cstring>
@@ -212,7 +212,7 @@ struct TrigDetector
     }
 };
 
-// The Filterbank ADSR: the attack runs to a fixed TRANSITION level and is not interrupted by the trigger (so a long
+// The ADSR: the attack runs to a fixed TRANSITION level and is not interrupted by the trigger (so a long
 // attack "misses" triggers, the manual's 8th/triplet exercise); then, while the trigger is on, it moves to SUSTAIN
 // (which may be above the transition level) at decay speed; trigger off -> release to zero; a new trigger during
 // release restarts the attack from the current level. In follower mode it is an envelope follower (A / SENS / R).
@@ -338,7 +338,7 @@ struct PitchTracker
     }
 };
 
-// One LTC1060 half: a 2-pole state-variable section (LP, BP, HP) with the L-B-H balance and the correction mix.
+// One filter chip half: a 2-pole state-variable section (LP, BP, HP) with the L-B-H balance and the correction mix.
 struct LtcSection
 {
     Svf core, aaf, rcf;      // the filter, its input anti-alias lowpass and output suppression lowpass
@@ -935,7 +935,7 @@ public:
     // ===== BENT page (0.2.0) =========================================================================================
     // Control rate (once per chunk of <= 64 samples, only while BEND is up). Everything random comes from brng_ and the
     // banks' own brng, never from the stock generators, so the stock sound never changes.
-    //   CLK SKEW  the LTC1060 clock detuned from the cutoff: ratio down to 1/16 of 100:1 / 50:1, duty skew, feedthrough
+    //   CLK SKEW  the filter clock detuned from the cutoff: ratio down to 1/16 of 100:1 / 50:1, duty skew, feedthrough
     //   TOUCH     a finger on the cutoff network: each filter's cutoff wanders (smooth random, 3 to 20 Hz, up to
     //             +-1.5 octaves) and the body picks up 50 Hz hum
     //   LOOP      the output patched back into the input through a saturator (Bank)

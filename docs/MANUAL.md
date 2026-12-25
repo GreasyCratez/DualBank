@@ -6,7 +6,7 @@ DualBank 2 is a dual resonant filter bank effect for Akai MPC standalones (versi
 ## 1. Signal flow
 
 1. Input level and drive (Input, Hi EQ, Sense).
-2. Filter 1 and filter 2: two LTC1060-style 12 dB state-variable filters. Par<>Ser sets parallel or serial routing.
+2. Filter 1 and filter 2: two switched-capacitor 12 dB state-variable filters. Par<>Ser sets parallel or serial routing.
 3. Modulation of the two cutoffs: ADSR or envelope follower, LFO, FM, pitch tracking, harmonic lock.
 4. VCA: open, or gated by the AR envelope. AM modulates its level.
 5. Output: Byp<>Eff (dry/wet), Volume, Limiter.
@@ -115,8 +115,8 @@ Factory trimmers. Use them to match the sound of a hardware unit by ear.
 
 | Control | Range | Default | Function |
 |---|---|---|---|
-| Engine | Reference, Hardware | Hardware | Hardware: sampled-data LTC1060 model with clock tone. Reference: clean continuous filter. |
-| Clk Ratio | 100:1, 50:1 | 100:1 | Clock-to-cutoff ratio of the LTC1060 model. |
+| Engine | Reference, Hardware | Hardware | Hardware: sampled-data switched-capacitor model with clock tone. Reference: clean continuous filter. |
+| Clk Ratio | 100:1, 50:1 | 100:1 | Clock-to-cutoff ratio of the switched-capacitor model. |
 | Clk Feed | 0 to 10 | 3 | Level of the clock tone. |
 | Suppress | 0 to 10 | 4 | Clock suppression filter. |
 | F1 Trim | -100 to +100 cents | 0 | Bottom frequency of filter 1. |

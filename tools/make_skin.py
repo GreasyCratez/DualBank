@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DualBank 2 skin (0.3.0): the rack filterbank's panel, drawn by tools/sherman_panel.py (shared with QuadBank).
+"""DualBank 2 skin (0.3.0): the rack filterbank's panel, drawn by tools/rack_panel.py (shared with QuadBank).
 
 The look follows photos of the hardware: a light grey aluminium front in a 19" rack (black rails with cage nuts, the
 panel's ears and handles screwed to them), black knurled knobs with sky-blue caps on FREQ 1 / FREQ 2 and spun-aluminium
@@ -27,14 +27,14 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.environ.get("MPC_SDK") or os.path.join(HERE, "..", "..", ".."), "tools"))
-import sherman_panel as sp  # noqa: E402
+import rack_panel as sp  # noqa: E402
 import bent_board  # noqa: E402
 import bent_spec   # noqa: E402
 
 BIPOLAR = ["L-B-H 1", "L-B-H 2", "Corr 1", "Corr 2", "ADSR>F1", "ADSR>F2", "LFO Depth", "F1 Trim", "F2 Trim", "Gain"]
 BX = sp.BAY_X + 6          # first key column in the switch bay
 
-# Every knob's look (sherman_panel.INLAY). The hardware's own controls carry its colours, from its manual's colour key
+# Every knob's look (rack_panel.INLAY). The hardware's own controls carry its colours, from its manual's colour key
 # and photos of the panel: sky-blue caps on the cutoffs and HARMONICS, sky-blue lines on the LFO, yellow on the ADSR,
 # teal-green on the levels, VCA and FM, orange on resonance and PAR <> SER, white on the balance knobs, red on the
 # correction knobs. Controls the hardware does not have get the plugin family's own colours: violet for signal paths
